@@ -37,7 +37,7 @@ if(COMMONLIBSSE_NG_SOURCE_DIR)
 else()
     FetchContent_Declare(
         CommonLibSSE_NG
-        GIT_REPOSITORY https://github.com/CharmedBaryon/CommonLibSSE-NG.git
+        GIT_REPOSITORY https://github.com/alandtse/CommonLibVR.git
         GIT_TAG 5ae93ea9059aae23990ad7f2cbf3a2624d85c117
         GIT_SHALLOW FALSE)
     FetchContent_MakeAvailable(CommonLibSSE_NG)

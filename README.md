@@ -31,7 +31,7 @@ The native decoder call is deliberately made through its live entry point, so a 
 
 ## Building
 
-The project is pinned to CommonLibSSE-NG v6.1.1 (`5ae93ea9059aae23990ad7f2cbf3a2624d85c117`). Visual Studio 2022 or newer, CMake 3.25+, and vcpkg are required.
+The project is pinned to the Skyrim VR CommonLibSSE-NG v6.1.1 source (`alandtse/CommonLibVR` `ng`, commit `5ae93ea9059aae23990ad7f2cbf3a2624d85c117`). Visual Studio 2022 or newer, CMake 3.25+, and vcpkg are required.
 
 ```powershell
 cmake -S . -B build -A x64 `
