@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg/master/scripts/vcpkg.schema.json",
+  "name": "skyrimvr-havok-material-guard",
+  "version-semver": "1.0.0",
+  "description": "Bounds-check Skyrim VR Havok compressed-mesh material lookups.",
+  "homepage": "https://github.com/Treatid2/SkyrimVR-Havok-Material-Guard",
+  "license": "GPL-3.0-only",
+  "supports": "windows & x64",
+  "builtin-baseline": "ee12231b20c95013c6638d845d04c91559a1d1ff",
+  "dependencies": [
+    { "name": "vcpkg-cmake-config", "host": true },
+    "directxmath",
+    "directxtk",
+    "fmt",
+    "nlohmann-json",
+    "rapidcsv",
+    "simpleini",
+    "spdlog",
+    "toml11",
+    "xbyak"
+  ]
+}
