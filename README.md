@@ -57,13 +57,8 @@ The fault is confirmed only in Skyrim VR 1.4.15. The compressed-mesh material ma
 
 ## Upstream integration
 
-This narrowly scoped fix is suitable for inclusion in Engine Fixes VR. If it is accepted and released there, this standalone mod will be archived after users have had a reasonable migration path; it will not be archived merely because a pull request exists. Until then, this remains the supported distribution of the guard.
+This narrowly scoped fix is suitable for inclusion in Engine Fixes VR. The standalone Nexus mod will remain available until the fix is accepted and included in an Engine Fixes VR release that has actually been published on Nexus. After that release, users will be given a reasonable migration path before the standalone mod is archived. A pull request or merge by itself is not sufficient to trigger archival. Until a Nexus release exists, this remains the supported distribution of the guard.
 
 ## License
 
-Dual-licensed under your choice of:
-
-- GPL-3.0-or-later; see [LICENSE](LICENSE). This is the preferred licence for standalone reuse because it keeps source and adaptations available to the community.
-- MIT; see [LICENSE-MIT](LICENSE-MIT). This option is expressly provided so the fix can be incorporated into MIT-licensed community infrastructure such as Engine Fixes VR without imposing incompatible terms.
-
-The MIT option is a full permission grant, not an exception limited to one repository.
+GPL-3.0-or-later. See [LICENSE](LICENSE).

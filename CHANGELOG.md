@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Dual-license the project under GPL-3.0-or-later or MIT.
+- License the project under GPL-3.0-or-later, aligned with Engine Fixes VR.
 - Document that the crash is VR-confirmed but not proven VR-exclusive.
-- Document the intended Engine Fixes VR integration and post-release archival policy.
+- Document the intended Engine Fixes VR integration and post-Nexus-release archival policy.
 
 ## 1.0.0
 
