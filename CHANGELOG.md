@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- License the project under GPL-3.0-or-later, aligned with Engine Fixes VR.
+- Document that the crash is VR-confirmed but not proven VR-exclusive.
+- Document the intended Engine Fixes VR integration and post-Nexus-release archival policy.
+
 ## 1.0.0
 
 - Guard Skyrim VR 1.4.15 compressed-mesh material lookup results.

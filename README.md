@@ -53,6 +53,12 @@ For an existing CommonLibSSE-NG v6.1.1 checkout, add:
 
 The fix addresses the evidenced bad material-table result used by `bhkCharacterController::ProcessHurtfulBody`. It does not attempt to repair unrelated actor animation, collision geometry, or arbitrary Havok corruption. Invalid results are counted with a lock-free atomic; the worker-thread recovery path performs no logging, allocation, or locking. Aggregate reporting is deferred to a main-thread SKSE message.
 
+The fault is confirmed only in Skyrim VR 1.4.15. The compressed-mesh material machinery also exists in flat Skyrim SE/AE, so a related defect is possible there, but no equivalent bad lookup or vulnerable SE/AE call site has been demonstrated. The standalone plugin therefore remains deliberately VR-only.
+
+## Upstream integration
+
+This narrowly scoped fix is suitable for inclusion in Engine Fixes VR. The standalone Nexus mod will remain available until the fix is accepted and included in an Engine Fixes VR release that has actually been published on Nexus. After that release, users will be given a reasonable migration path before the standalone mod is archived. A pull request or merge by itself is not sufficient to trigger archival. Until a Nexus release exists, this remains the supported distribution of the guard.
+
 ## License
 
-GPL-3.0-only. See [LICENSE](LICENSE).
+GPL-3.0-or-later. See [LICENSE](LICENSE).
