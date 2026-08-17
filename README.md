@@ -1,25 +1,47 @@
 # Skyrim VR Havok Material Guard
 
-A narrowly scoped SKSEVR crash fix for an invalid compressed-mesh material lookup in Skyrim VR 1.4.15.
+> [!IMPORTANT]
+> **This standalone mod is obsolete.** Its fix is incorporated into
+> [Engine Fixes VR 7.4.9](https://www.nexusmods.com/skyrimspecialedition/mods/62089)
+> and later as `bHavokMaterialLookupGuard`. Install the official Engine Fixes VR
+> release and remove `Data/SKSE/Plugins/SkyrimVRHavokMaterialGuard.dll`. Do not
+> run both implementations.
+
+The source remains available for technical reference and future maintenance. No
+source code has been removed.
+
+## Migration
+
+1. Install or update to Engine Fixes VR 7.4.9 or newer, including its required
+   Part 2 component.
+2. Uninstall this standalone mod, or otherwise remove
+   `Data/SKSE/Plugins/SkyrimVRHavokMaterialGuard.dll`.
+3. Leave `bHavokMaterialLookupGuard = true` in Engine Fixes VR's generated
+   configuration (it is enabled by default).
+
+The standalone plugin and Engine Fixes VR target the same Skyrim VR patch site.
+Keeping both is unnecessary and can make the later-loading implementation fail
+closed because the site has already been modified.
+
+## Historical scope
+
+This was a narrowly scoped SKSEVR crash fix for an invalid compressed-mesh
+material lookup in Skyrim VR 1.4.15.
 
 During collision processing, Skyrim VR can decode a material pointer outside the live `hkpCompressedMeshShape` material table and immediately dereference it. The confirmed crash was at `SkyrimVR.exe+E564EC`; the decoder returned `base + 0xFFFF * 8` even though a 16-bit material count can never contain index `0xFFFF`.
 
 This plugin intercepts only that material-ID lookup, validates that the decoder result is a complete and aligned entry in the current table, and returns Skyrim's existing neutral material value when it is invalid. Coherent collision geometry is left unchanged.
 
-## Requirements
+## Historical requirements
 
 - Skyrim VR 1.4.15
 - SKSEVR 2.0.12 or later
 
 The plugin refuses to load on another runtime or if the exact patch-site signature has changed.
 
-## Installation
-
-Install the release archive with a mod manager. The DLL belongs at:
-
-`Data/SKSE/Plugins/SkyrimVRHavokMaterialGuard.dll`
-
-No configuration is required. Recoveries are counted without locks on the Havok worker thread and reported later, at a safe SKSE lifecycle checkpoint, in `SkyrimVRHavokMaterialGuard.log`. The plugin never edits game or save files.
+Recoveries were counted without locks on the Havok worker thread and reported
+later, at a safe SKSE lifecycle checkpoint, in
+`SkyrimVRHavokMaterialGuard.log`. The plugin never edited game or save files.
 
 The recovery log cannot identify a faulting material by name. At the guarded boundary Skyrim provides a shape key and an untrusted decoded table pointer, not an asset/material name. Reading through that invalid pointer or walking retiring Havok ownership merely for attribution would reintroduce the crash risk this plugin removes.
 
@@ -55,4 +77,5 @@ The fix addresses the evidenced bad material-table result used by `bhkCharacterC
 
 ## License
 
-GPL-3.0-only. See [LICENSE](LICENSE).
+GPL-3.0-or-later. See [LICENSE](LICENSE).
+
